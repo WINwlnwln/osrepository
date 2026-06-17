@@ -3,11 +3,13 @@
     .section .data
     .global _num_app
 _num_app:
-    .quad 3
+    .quad 5
     .quad app_0_start
     .quad app_1_start
     .quad app_2_start
-    .quad app_2_end
+    .quad app_3_start
+    .quad app_4_start
+    .quad app_4_end
 
     .section .data
     .global app_0_start
@@ -29,3 +31,25 @@ app_1_end:
 app_2_start:
     .incbin "../user/target/riscv64gc-unknown-none-elf/release/02power_7.bin"
 app_2_end:
+
+    .section .data
+    .global app_3_start
+    .global app_3_end
+app_3_start:
+    .incbin "../user/target/riscv64gc-unknown-none-elf/release/initproc.bin"
+app_3_end:
+
+    .section .data
+    .global app_4_start
+    .global app_4_end
+app_4_start:
+    .incbin "../user/target/riscv64gc-unknown-none-elf/release/user_shell.bin"
+app_4_end:
+
+    .global _app_names
+_app_names:
+    .string "00power_3"
+    .string "01power_5"
+    .string "02power_7"
+    .string "initproc"
+    .string "user_shell"

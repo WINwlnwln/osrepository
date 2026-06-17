@@ -1,1 +1,23 @@
- 
+# Rust
+target/
+**/*.rs.bk
+*.pdb
+
+# OS experiment build artifacts
+*.bin
+*.d
+meta.json
+*_build.log
+buildlog.txt
+obuild.log
+ubuild.log
+os_build.log
+user_build.log
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
